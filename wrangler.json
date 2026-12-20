@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "stride-planners",
-      "database_id": "00000000-0000-4000-8000-000000000000",
+      "database_id": "4964037e-1bda-46dd-ac79-a84442f08fd6",
       "migrations_dir": "drizzle"
     }
   ]
