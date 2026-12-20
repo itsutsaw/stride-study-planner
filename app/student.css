@@ -1,0 +1,162 @@
+.st-page, .st-edit {
+  --st-surface: #fff;
+  --st-ink: var(--ink);
+  --st-blue: #2454df;
+  --st-light: #eef4ff;
+  --st-tint: #cbdcff;
+  --st-track: #edf0f7;
+  --st-text: #495873;
+  --st-border: var(--line);
+}
+:root[data-theme="dark"] :is(.st-page, .st-edit) {
+  --st-surface: #172236;
+  --st-ink: #edf3ff;
+  --st-blue: #a8c3ff;
+  --st-light: #1e3457;
+  --st-tint: #41649e;
+  --st-track: #283752;
+  --st-text: #c4cee2;
+  --st-border: #3c4c68;
+}
+.st-page {
+  width: 100%;
+  min-height: 100dvh;
+  padding: clamp(20px, 4vh, 64px) 16px;
+  display: grid;
+  place-items: center;
+  background-color: var(--page);
+  color: var(--st-ink);
+}
+.st-frame {
+  width: min(100%, 620px);
+  min-width: 0;
+  border: 1px solid var(--hair);
+  border-radius: 22px;
+  box-shadow: 0 9px 40px #172c5a0a;
+  background: var(--st-surface);
+  overflow: hidden;
+}
+.st-banner {
+  height: 104px;
+  display: flex;
+  align-items: center;
+  padding: 0 36px;
+  background: linear-gradient(90deg, #eaf3ff 27%, #eaf3ff00 64%), url(/mountain.png) no-repeat right 40% / 72% auto, #eaf3ff;
+}
+.st-banner div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #151e34;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -.055em;
+}
+.st-banner img { width: 37px; height: 37px }
+:root[data-theme="dark"] .st-banner {
+  background: linear-gradient(90deg, #1b2d4b 25%, #182b4440 68%), url(/mountain.png) no-repeat right 40% / 72% auto, #1b2d4b;
+}
+:root[data-theme="dark"] .st-banner div { color: white }
+.st-body, .st-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px }
+.st-body { padding: 29px 36px 32px }
+.st-body h1 { font-size: clamp(1.45rem, 4vw, 1.85rem); outline: none }
+.st-body p { margin-top: 7px; line-height: 1.5 }
+.st-steps {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 12px;
+}
+.st-steps li, .st-steps span { display: flex; align-items: center }
+.st-steps li {
+  gap: 8px;
+  font-size: .9rem;
+  line-height: 1.25;
+  font-weight: 560;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.st-steps li:not(:last-child) { flex: 1 }
+.st-steps li:not(:last-child)::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--st-border);
+  margin-left: 4px;
+}
+.st-steps span {
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  background: var(--st-track);
+  border-radius: 50%;
+  font-size: .85rem;
+  color: var(--st-text);
+}
+.st-steps .st-reached { color: var(--st-blue); font-weight: 650 }
+.st-reached span { background: #315ff2; color: #fff }
+.st-form { gap: 18px; color: var(--st-ink) }
+.st-edit { padding: 22px 26px 25px }
+.st-form fieldset, .st-form legend { border: 0; min-width: 0; margin: 0; padding: 0 }
+.st-form legend, .st-form label, .st-count b {
+  color: var(--st-text);
+  font-size: .93rem;
+  font-weight: 620;
+  letter-spacing: -.012em;
+}
+.st-form legend { margin-bottom: 10px }
+.st-form label { display: grid; gap: 6px; min-width: 0 }
+.st-form input, .st-form select { width: 100%; color: var(--st-ink); font-weight: 450 }
+.st-goals > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px }
+.st-goals button, .st-chips button {
+  justify-content: flex-start;
+  border: 1px solid var(--st-border);
+  color: var(--st-text);
+  background-color: var(--st-surface);
+  border-radius: 10px;
+  font-weight: 570;
+  text-align: left;
+}
+.st-goals button { gap: 10px; min-height: 49px; padding: 11px 13px; font-size: .95rem }
+.st-goals button:last-child { grid-column: 1/-1 }
+.st-goals .st-mark { margin-left: auto }
+.st-goals button:hover, .st-chips button:hover { border-color: var(--st-blue) }
+.st-goals button[aria-pressed="true"], .st-chips:not(.st-suggestions) button {
+  background: var(--st-light);
+  border-color: var(--st-tint);
+  color: var(--st-blue);
+}
+.st-goals button[aria-pressed="true"] { border-color: var(--st-blue) }
+.st-count, .st-add, .st-total, .st-footer, .st-chips { display: flex; align-items: center; gap: 10px }
+.st-count { justify-content: space-between; margin-bottom: 10px }
+.st-chips { flex-wrap: wrap; gap: 8px }
+.st-chips button { max-width: 100%; border-radius: 8px; padding: 8px 11px; font-size: .9rem }
+.st-chips button span, .st-topics small { overflow-wrap: anywhere }
+.st-add { margin: 16px 0 }
+.st-add input { flex: 1; min-width: 0 }
+.st-suggestions { margin-top: 8px }
+.st-total { border-radius: 10px; padding: 12px 14px; background: var(--st-light); color: var(--st-blue) }
+.st-window > div { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px }
+.st-window label { font-size: .88rem; font-weight: 520 }
+.st-footer { padding-top: 18px; border-top: 1px solid var(--hair) }
+.st-footer .primary { margin-left: auto; padding: 0 24px }
+@media(max-width: 520px) {
+  .st-page { padding: 14px 10px }
+  .st-banner { height: 82px; padding: 0 18px }
+  .st-banner div { font-size: 1.38rem; gap: 6px }
+  .st-banner img { width: 30px }
+  .st-body, .st-edit { padding: 20px 17px; gap: 17px }
+  .st-steps { gap: 5px; justify-content: space-between }
+  .st-steps li { font-size: .81rem; gap: 6px; flex-direction: column; text-align: center }
+  .st-steps li:not(:last-child) { flex: none }
+  .st-steps li:not(:last-child)::after { display: none }
+  .st-goals > div { grid-template-columns: 1fr; gap: 8px }
+  .st-goals button { min-height: 42px; padding: 10px 12px }
+  .st-window > div { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px }
+  .st-window label:last-child { grid-column: 1/-1 }
+  .st-window input[type="time"] { padding: 9px 5px }
+  .st-form input, .st-form select { font-size: 1rem }
+  .st-form .st-footer .primary { padding: 0 14px }
+}
