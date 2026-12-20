@@ -12,6 +12,7 @@ export default function Privacy(){
     <p>Stride uses a short-lived sign-in cookie and a Google identity cookie that expires with your Google sign-in credential. Your theme preference is stored in this browser. A sample planner runs in the current tab. Sample entries and any edits in preview are discarded when you leave or reload the preview.</p>
     <h2>Access and providers</h2>
     <p>Other students cannot view your planner through the app. The site operator has administrative database access. Cloudflare provides hosting and storage and may process technical information such as request logs. Stride does not sell planner records or use them for advertising.</p>
+    <p>The original version hosted through OpenAI Sites and this Cloudflare site use separate databases. Signing in with the same Google account does not copy or sync plans. Changes and account deletions affect only the site you are using.</p>
     <h2>Export, correction and deletion</h2>
     <p>Use your profile menu to edit your details, download a JSON backup or delete your Stride account. Planner records remain in the live database until deleted. Deletion removes your planner from that database. Providers may keep separate service logs or backups under their own retention practices. Copies you downloaded remain on your device.</p>
     <p>You can manage Google sign-in permissions in <a href="https://myaccount.google.com/connections">Google Account connections</a>. Disconnecting Google and deleting a Stride planner are separate actions.</p>
